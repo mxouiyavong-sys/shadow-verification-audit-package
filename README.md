@@ -1,5 +1,7 @@
 # Agent GhOsT77 Shadow Verification™ v2 — External Audit Brief
 
+[![DEUSPROOF certificate of birth](https://deusproof.com/api/verify/c6a2a712-061b-41a9-945e-8c9ea9bade50/badge.svg)](https://deusproof.com/verify/c6a2a712-061b-41a9-945e-8c9ea9bade50)
+
 © 2026 M.X. — Built by M.X. & the Agent GhOsT77 Team. Prepared 2026-12-02 (US Eastern).
 Status: **testnet only (Base Sepolia, chain 84532). Not deployed to mainnet. Not yet independently audited.**
 
