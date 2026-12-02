@@ -1,0 +1,42 @@
+forge build --force lint notes for src/ only (solc 0.8.24 itself emitted 0 compiler warnings)
+(c) 2026 M.X.
+
+missing-zero-check: src/VerifierBond.sol:109:24 - address parameter is used in a state write or value transfer without a zero-address check
+incorrect-strict-equality: src/VerifierBond.sol:132:13 - dangerous strict equality check on an externally-influenced value
+unsafe-typecast: src/VerifierBond.sol:143:21 - typecast can truncate values
+unsafe-typecast: src/VerifierBond.sol:144:25 - typecast can truncate values
+block-timestamp: src/VerifierBond.sol:152:13 - usage of `block.timestamp` in a comparison may be manipulated by validators
+divide-before-multiply: src/VerifierBond.sol:219:31 - division before multiplication may lose precision
+uninitialized-local: src/VerifierBond.sol:222:23 - local variable is read before being initialized
+non-reentrant-not-first: src/VerifierBond.sol:196:9 - `nonReentrant` is not the first modifier
+unsafe-typecast: src/VerifierBond.sol:207:40 - typecast can truncate values
+missing-events-access-control: src/JobEscrow.sol:276:13 - `isMember` is changed without an event but is used for access control
+missing-zero-check: src/JobEscrow.sol:166:9 - address parameter is used in a state write or value transfer without a zero-address check
+missing-zero-check: src/JobEscrow.sol:165:9 - address parameter is used in a state write or value transfer without a zero-address check
+missing-zero-check: src/JobEscrow.sol:208:32 - address parameter is used in a state write or value transfer without a zero-address check
+missing-zero-check: src/JobEscrow.sol:214:32 - address parameter is used in a state write or value transfer without a zero-address check
+missing-zero-check: src/JobEscrow.sol:229:24 - address parameter is used in a state write or value transfer without a zero-address check
+reentrancy-no-eth: src/JobEscrow.sol:278:13 - external call can be reentered before `_status` is updated
+block-timestamp: src/JobEscrow.sol:256:13 - usage of `block.timestamp` in a comparison may be manipulated by validators
+block-timestamp: src/JobEscrow.sol:257:20 - usage of `block.timestamp` in a comparison may be manipulated by validators
+calls-loop: src/JobEscrow.sol:275:18 - external call inside a loop
+calls-loop: src/JobEscrow.sol:278:13 - external call inside a loop
+reentrancy-events: src/JobEscrow.sol:285:9 - event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+require-revert-in-loop: src/JobEscrow.sol:274:84 - `require` or `revert` inside a loop
+require-revert-in-loop: src/JobEscrow.sol:275:41 - `require` or `revert` inside a loop
+incorrect-strict-equality: src/JobEscrow.sol:283:13 - dangerous strict equality check on an externally-influenced value
+block-timestamp: src/JobEscrow.sol:295:13 - usage of `block.timestamp` in a comparison may be manipulated by validators
+block-timestamp: src/JobEscrow.sol:306:13 - usage of `block.timestamp` in a comparison may be manipulated by validators
+block-timestamp: src/JobEscrow.sol:307:13 - usage of `block.timestamp` in a comparison may be manipulated by validators
+reentrancy-no-eth: src/JobEscrow.sol:411:13 - external call can be reentered before `_status` is updated
+reentrancy-no-eth: src/JobEscrow.sol:503:19 - external call can be reentered before `_status` is updated
+block-timestamp: src/JobEscrow.sol:324:13 - usage of `block.timestamp` in a comparison may be manipulated by validators
+block-timestamp: src/JobEscrow.sol:339:13 - usage of `block.timestamp` in a comparison may be manipulated by validators
+uninitialized-local: src/JobEscrow.sol:383:73 - local variable is read before being initialized
+uninitialized-local: src/JobEscrow.sol:403:13 - local variable is read before being initialized
+calls-loop: src/JobEscrow.sol:501:23 - external call inside a loop
+calls-loop: src/JobEscrow.sol:503:19 - external call inside a loop
+calls-loop: src/JobEscrow.sol:411:13 - external call inside a loop
+reentrancy-events: src/JobEscrow.sol:504:9 - event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+reentrancy-events: src/JobEscrow.sol:510:9 - event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+reentrancy-events: src/JobEscrow.sol:417:9 - event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on

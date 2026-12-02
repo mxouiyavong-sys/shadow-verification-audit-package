@@ -1,0 +1,34 @@
+Agent GhOsT77 Shadow Verification(TM) v2 - Foundry test summary
+(c) 2026 M.X.  Run: 2026-12-02 09:17 EST  forge 1.10.1, solc 0.8.24, fuzz runs 256
+
+| Test Suite                        | Passed | Failed | Skipped | File Path                    | Duration |
++=========================================================================================================+
+| AuditRegressionTest               | 23     | 0      | 0       | test/AuditRegression.t.sol   | 139.35ms |
+|-----------------------------------+--------+--------+---------+------------------------------+----------|
+| DeploySepoliaTest                 | 4      | 0      | 0       | test/DeploySepolia.t.sol     | 4.63ms   |
+|-----------------------------------+--------+--------+---------+------------------------------+----------|
+| GovernanceHandoffForkRedeployTest | 28     | 0      | 0       | test/GovernanceHandoff.t.sol | 257.80ms |
+|-----------------------------------+--------+--------+---------+------------------------------+----------|
+| GovernanceHandoffForkTest         | 14     | 0      | 0       | test/GovernanceHandoff.t.sol | 189.24ms |
+|-----------------------------------+--------+--------+---------+------------------------------+----------|
+| GovernanceHandoffLocalTest        | 28     | 0      | 0       | test/GovernanceHandoff.t.sol | 44.60ms  |
+|-----------------------------------+--------+--------+---------+------------------------------+----------|
+| JobEscrowTest                     | 38     | 0      | 0       | test/JobEscrow.t.sol         | 113.01ms |
+|-----------------------------------+--------+--------+---------+------------------------------+----------|
+| ShadowFuzzTest                    | 9      | 0      | 0       | test/ShadowInvariants.t.sol  | 157.94ms |
+|-----------------------------------+--------+--------+---------+------------------------------+----------|
+| ShadowInvariantTest               | 1      | 0      | 0       | test/ShadowInvariants.t.sol  | 1.14s    |
+|-----------------------------------+--------+--------+---------+------------------------------+----------|
+| VerifierBondTest                  | 26     | 0      | 0       | test/VerifierBond.t.sol      | 44.39ms  |
+╰-----------------------------------+--------+--------+---------+------------------------------+----------╯
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 3.63ms (3.27ms CPU time)
+Suite result: ok. 23 passed; 0 failed; 0 skipped; finished in 95.94ms (100.46ms CPU time)
+Suite result: ok. 26 passed; 0 failed; 0 skipped; finished in 39.19ms (39.11ms CPU time)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 147.91ms (342.17ms CPU time)
+Suite result: ok. 28 passed; 0 failed; 0 skipped; finished in 147.95ms (35.06ms CPU time)
+Suite result: ok. 38 passed; 0 failed; 0 skipped; finished in 148.08ms (154.26ms CPU time)
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 198.65ms (27.70ms CPU time)
+Suite result: ok. 28 passed; 0 failed; 0 skipped; finished in 227.79ms (56.03ms CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.28s (1.27s CPU time)
+Ran 9 test suites in 1.28s (2.29s CPU time): 171 tests passed, 0 failed, 0 skipped (171 total tests)

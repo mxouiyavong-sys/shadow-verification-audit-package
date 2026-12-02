@@ -1,0 +1,239 @@
+{
+ "tool": "slither (crytic), 102 detectors, src/ only, deps/tests excluded",
+ "results": [
+  {
+   "impact": "Medium",
+   "confidence": "Medium",
+   "check": "divide-before-multiply",
+   "description": "VerifierBond.slash(address,uint256,address[]) (src/VerifierBond.sol#193-227) performs a multiplication on the result of a division:\n\t- share = slashed / n (src/VerifierBond.sol#213)\n\t- distributed = share * n (src/VerifierBond.sol#219)\n"
+  },
+  {
+   "impact": "Medium",
+   "confidence": "Medium",
+   "check": "divide-before-multiply",
+   "description": "JobEscrow._payout(address,uint256,address[],bool) (src/JobEscrow.sol#462-495) performs a multiplication on the result of a division:\n\t- per = (fee * VERIFIER_BPS / BPS) / h (src/JobEscrow.sol#483)\n\t- paid = per * h (src/JobEscrow.sol#485)\n"
+  },
+  {
+   "impact": "Medium",
+   "confidence": "Medium",
+   "check": "reentrancy-no-eth",
+   "description": "Reentrancy in JobEscrow.createJob(bytes32,address[],uint256,uint64,uint64,bytes32) (src/JobEscrow.sol#242-286):\n\tExternal calls:\n\t- BOND.lockJob(node) (src/JobEscrow.sol#278)\n\tState variables written after the call(s):\n\t- j.committee.push(node) (src/JobEscrow.sol#277)\n\tJobEscrow._jobs (src/JobEscrow.sol#102) can be used in cross function reentrancies:\n\t- JobEscrow.canaryCommitmentOf(uint256) (src/JobEscrow.sol#539-541)\n\t- JobEscrow.commitResult(uint256,bytes32) (src/JobEscrow.sol#291-300)\n\t- JobEscrow.getJob(uint256) (src/JobEscrow.sol#514-523)\n\t- JobEscrow.revealResult(uint256,bytes32,bytes32) (src/JobEscrow.sol#302-315)\n\t- isMember[jobId][node] = true (src/JobEscrow.sol#276)\n\tJobEscrow.isMember (src/JobEscrow.sol#103) can be used in cross function reentrancies:\n\t- JobEscrow.commitResult(uint256,bytes32) (src/JobEscrow.sol#291-300)\n\t- JobEscrow.isMember (src/JobEscrow.sol#103)\n\t- JobEscrow.revealResult(uint256,bytes32,bytes32) (src/JobEscrow.sol#302-315)\n"
+  },
+  {
+   "impact": "Medium",
+   "confidence": "Medium",
+   "check": "uninitialized-local",
+   "description": "VerifierBond.slash(address,uint256,address[]).distributed (src/VerifierBond.sol#211) is a local variable never initialized\n"
+  },
+  {
+   "impact": "Medium",
+   "confidence": "Medium",
+   "check": "uninitialized-local",
+   "description": "JobEscrow._majority(uint256,address[]).c (src/JobEscrow.sol#380) is a local variable never initialized\n"
+  },
+  {
+   "impact": "Medium",
+   "confidence": "Medium",
+   "check": "uninitialized-local",
+   "description": "JobEscrow._settle(uint256,JobEscrow.Job,bytes32,bool,bool,uint256).slashedTotal (src/JobEscrow.sol#399) is a local variable never initialized\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "missing-zero-check",
+   "description": "JobEscrow.constructor(IERC20,IVerifierBond,address,address,address,address,address,JobEscrow.Params).jobCoordinator_ (src/JobEscrow.sol#166) lacks a zero-check on :\n\t\t- jobCoordinator = jobCoordinator_ (src/JobEscrow.sol#184)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "missing-zero-check",
+   "description": "JobEscrow.setPauser(address).a (src/JobEscrow.sol#229) lacks a zero-check on :\n\t\t- pauser = a (src/JobEscrow.sol#231)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "missing-zero-check",
+   "description": "JobEscrow.constructor(IERC20,IVerifierBond,address,address,address,address,address,JobEscrow.Params).canaryOperator_ (src/JobEscrow.sol#165) lacks a zero-check on :\n\t\t- canaryOperator = canaryOperator_ (src/JobEscrow.sol#183)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "missing-zero-check",
+   "description": "JobEscrow.setJobCoordinator(address).a (src/JobEscrow.sol#214) lacks a zero-check on :\n\t\t- jobCoordinator = a (src/JobEscrow.sol#215)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "missing-zero-check",
+   "description": "JobEscrow.setCanaryOperator(address).a (src/JobEscrow.sol#208) lacks a zero-check on :\n\t\t- canaryOperator = a (src/JobEscrow.sol#209)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "missing-zero-check",
+   "description": "VerifierBond.setPauser(address).pauser_ (src/VerifierBond.sol#109) lacks a zero-check on :\n\t\t- pauser = pauser_ (src/VerifierBond.sol#111)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "calls-loop",
+   "description": "JobEscrow._settle(uint256,JobEscrow.Job,bytes32,bool,bool,uint256) (src/JobEscrow.sol#390-421) has external calls inside a loop: BOND.unlockJob(committee[i_scope_1]) (src/JobEscrow.sol#411)\n\tCalls stack containing the loop:\n\t\tJobEscrow.finalizeCanary(uint256,bytes32,bytes32)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "calls-loop",
+   "description": "JobEscrow.createJob(bytes32,address[],uint256,uint64,uint64,bytes32) (src/JobEscrow.sol#242-286) has external calls inside a loop: BOND.lockJob(node) (src/JobEscrow.sol#278)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "calls-loop",
+   "description": "JobEscrow._slashNode(uint256,address,uint256,address[],bytes32) (src/JobEscrow.sol#497-505) has external calls inside a loop: amt = BOND.bondOf(node) * bps / BPS (src/JobEscrow.sol#501)\n\tCalls stack containing the loop:\n\t\tJobEscrow.finalizeJob(uint256)\n\t\tJobEscrow._settle(uint256,JobEscrow.Job,bytes32,bool,bool,uint256)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "calls-loop",
+   "description": "JobEscrow._slashNode(uint256,address,uint256,address[],bytes32) (src/JobEscrow.sol#497-505) has external calls inside a loop: slashed = BOND.slash(node,amt,recipients) (src/JobEscrow.sol#503)\n\tCalls stack containing the loop:\n\t\tJobEscrow.finalizeJob(uint256)\n\t\tJobEscrow._settle(uint256,JobEscrow.Job,bytes32,bool,bool,uint256)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "calls-loop",
+   "description": "JobEscrow._slashNode(uint256,address,uint256,address[],bytes32) (src/JobEscrow.sol#497-505) has external calls inside a loop: amt = BOND.bondOf(node) * bps / BPS (src/JobEscrow.sol#501)\n\tCalls stack containing the loop:\n\t\tJobEscrow.finalizeCanary(uint256,bytes32,bytes32)\n\t\tJobEscrow._settle(uint256,JobEscrow.Job,bytes32,bool,bool,uint256)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "calls-loop",
+   "description": "JobEscrow.createJob(bytes32,address[],uint256,uint64,uint64,bytes32) (src/JobEscrow.sol#242-286) has external calls inside a loop: ! BOND.isEligible(node) (src/JobEscrow.sol#275)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "calls-loop",
+   "description": "JobEscrow._slashNode(uint256,address,uint256,address[],bytes32) (src/JobEscrow.sol#497-505) has external calls inside a loop: slashed = BOND.slash(node,amt,recipients) (src/JobEscrow.sol#503)\n\tCalls stack containing the loop:\n\t\tJobEscrow.finalizeCanary(uint256,bytes32,bytes32)\n\t\tJobEscrow._settle(uint256,JobEscrow.Job,bytes32,bool,bool,uint256)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "calls-loop",
+   "description": "JobEscrow._settle(uint256,JobEscrow.Job,bytes32,bool,bool,uint256) (src/JobEscrow.sol#390-421) has external calls inside a loop: BOND.unlockJob(committee[i_scope_1]) (src/JobEscrow.sol#411)\n\tCalls stack containing the loop:\n\t\tJobEscrow.finalizeJob(uint256)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "reentrancy-benign",
+   "description": "Reentrancy in JobEscrow._settle(uint256,JobEscrow.Job,bytes32,bool,bool,uint256) (src/JobEscrow.sol#390-421):\n\tExternal calls:\n\t- slashedTotal += _slashNode(jobId,o.silent[i],silentBps,o.honest,R_NOREVEAL) (src/JobEscrow.sol#403)\n\t\t- slashed = BOND.slash(node,amt,recipients) (src/JobEscrow.sol#503)\n\t- BOND.unlockJob(committee[i_scope_1]) (src/JobEscrow.sol#411)\n\t- slashedTotal += _slashNode(jobId,o.wrong[i_scope_0],wrongBps,o.honest,R_CANARY) (src/JobEscrow.sol#406)\n\t\t- slashed = BOND.slash(node,amt,recipients) (src/JobEscrow.sol#503)\n\t- slashedTotal += _slashNode(jobId,o.wrong[i_scope_0],wrongBps,o.honest,R_MISMATCH) (src/JobEscrow.sol#406)\n\t\t- slashed = BOND.slash(node,amt,recipients) (src/JobEscrow.sol#503)\n\tState variables written after the call(s):\n\t- (paid,treasuryShare,auditShare,refunded) = _payout(j.client,j.fee,o.honest,slashedTotal > 0) (src/JobEscrow.sol#414-415)\n\t\t- claimable[to] += amount (src/JobEscrow.sol#509)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "timestamp",
+   "description": "JobEscrow.finalizeJob(uint256) (src/JobEscrow.sol#320-328) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- block.timestamp <= openAt (src/JobEscrow.sol#324)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "timestamp",
+   "description": "JobEscrow.createJob(bytes32,address[],uint256,uint64,uint64,bytes32) (src/JobEscrow.sol#242-286) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- commitDeadline < block.timestamp + MIN_COMMIT_WINDOW || commitDeadline > block.timestamp + MAX_COMMIT_WINDOW || revealDeadline < commitDeadline + MIN_REVEAL_WINDOW || revealDeadline > commitDeadline + MAX_REVEAL_WINDOW (src/JobEscrow.sol#256-259)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "timestamp",
+   "description": "VerifierBond.withdraw() (src/VerifierBond.sol#149-157) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- block.timestamp < u.availableAt (src/VerifierBond.sol#152)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "timestamp",
+   "description": "JobEscrow.finalizeCanary(uint256,bytes32,bytes32) (src/JobEscrow.sol#335-342) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- block.timestamp <= j.revealDeadline (src/JobEscrow.sol#339)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "timestamp",
+   "description": "JobEscrow.revealResult(uint256,bytes32,bytes32) (src/JobEscrow.sol#302-315) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- block.timestamp <= j.commitDeadline (src/JobEscrow.sol#306)\n\t- block.timestamp > j.revealDeadline (src/JobEscrow.sol#307)\n"
+  },
+  {
+   "impact": "Low",
+   "confidence": "Medium",
+   "check": "timestamp",
+   "description": "JobEscrow.commitResult(uint256,bytes32) (src/JobEscrow.sol#291-300) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- block.timestamp > j.commitDeadline (src/JobEscrow.sol#295)\n"
+  },
+  {
+   "impact": "Informational",
+   "confidence": "High",
+   "check": "assembly",
+   "description": "JobEscrow._classify(uint256,address[],bytes32,bool) (src/JobEscrow.sol#429-460) uses assembly\n\t- INLINE ASM (src/JobEscrow.sol#455-459)\n"
+  },
+  {
+   "impact": "Informational",
+   "confidence": "High",
+   "check": "naming-convention",
+   "description": "Variable JobEscrow.FINALIZE_DELAY (src/JobEscrow.sol#61) is not in mixedCase\n"
+  },
+  {
+   "impact": "Informational",
+   "confidence": "High",
+   "check": "naming-convention",
+   "description": "Variable JobEscrow.PAYMENT_TOKEN (src/JobEscrow.sol#57) is not in mixedCase\n"
+  },
+  {
+   "impact": "Informational",
+   "confidence": "High",
+   "check": "naming-convention",
+   "description": "Variable VerifierBond.TOKEN (src/VerifierBond.sol#34) is not in mixedCase\n"
+  },
+  {
+   "impact": "Informational",
+   "confidence": "High",
+   "check": "naming-convention",
+   "description": "Variable MockERC20._DECIMALS (src/MockERC20.sol#9) is not in mixedCase\n"
+  },
+  {
+   "impact": "Informational",
+   "confidence": "High",
+   "check": "naming-convention",
+   "description": "Variable JobEscrow.SLASH_NOREVEAL_BPS (src/JobEscrow.sol#63) is not in mixedCase\n"
+  },
+  {
+   "impact": "Informational",
+   "confidence": "High",
+   "check": "naming-convention",
+   "description": "Variable JobEscrow.BOND (src/JobEscrow.sol#58) is not in mixedCase\n"
+  },
+  {
+   "impact": "Informational",
+   "confidence": "High",
+   "check": "naming-convention",
+   "description": "Variable VerifierBond.UNBOND_COOLDOWN (src/VerifierBond.sol#38) is not in mixedCase\n"
+  },
+  {
+   "impact": "Informational",
+   "confidence": "High",
+   "check": "naming-convention",
+   "description": "Variable JobEscrow.MIN_FEE (src/JobEscrow.sol#60) is not in mixedCase\n"
+  },
+  {
+   "impact": "Informational",
+   "confidence": "High",
+   "check": "naming-convention",
+   "description": "Variable VerifierBond.MIN_BOND (src/VerifierBond.sol#36) is not in mixedCase\n"
+  },
+  {
+   "impact": "Informational",
+   "confidence": "High",
+   "check": "naming-convention",
+   "description": "Variable JobEscrow.SLASH_CANARY_BPS (src/JobEscrow.sol#64) is not in mixedCase\n"
+  },
+  {
+   "impact": "Informational",
+   "confidence": "High",
+   "check": "naming-convention",
+   "description": "Variable JobEscrow.SLASH_MISMATCH_BPS (src/JobEscrow.sol#62) is not in mixedCase\n"
+  }
+ ]
+}

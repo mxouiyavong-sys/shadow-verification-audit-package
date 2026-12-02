@@ -1,0 +1,172 @@
+{
+  "copyright": "(c) 2026 M.X.",
+  "compiler": "solc 0.8.24, optimizer 200 runs, evm cancun, bytecode_hash none",
+  "layouts": {
+    "VerifierBond": [
+      {
+        "label": "_status",
+        "slot": "0",
+        "offset": 0,
+        "type": "uint256"
+      },
+      {
+        "label": "_owner",
+        "slot": "1",
+        "offset": 0,
+        "type": "address"
+      },
+      {
+        "label": "_pendingOwner",
+        "slot": "2",
+        "offset": 0,
+        "type": "address"
+      },
+      {
+        "label": "_paused",
+        "slot": "2",
+        "offset": 20,
+        "type": "bool"
+      },
+      {
+        "label": "escrow",
+        "slot": "3",
+        "offset": 0,
+        "type": "address"
+      },
+      {
+        "label": "treasury",
+        "slot": "4",
+        "offset": 0,
+        "type": "address"
+      },
+      {
+        "label": "pauser",
+        "slot": "5",
+        "offset": 0,
+        "type": "address"
+      },
+      {
+        "label": "bonded",
+        "slot": "6",
+        "offset": 0,
+        "type": "mapping(address => uint256)"
+      },
+      {
+        "label": "_unbonding",
+        "slot": "7",
+        "offset": 0,
+        "type": "mapping(address => struct VerifierBond.Unbonding)"
+      },
+      {
+        "label": "openJobs",
+        "slot": "8",
+        "offset": 0,
+        "type": "mapping(address => uint256)"
+      },
+      {
+        "label": "slashClaimable",
+        "slot": "9",
+        "offset": 0,
+        "type": "mapping(address => uint256)"
+      }
+    ],
+    "JobEscrow": [
+      {
+        "label": "_status",
+        "slot": "0",
+        "offset": 0,
+        "type": "uint256"
+      },
+      {
+        "label": "_owner",
+        "slot": "1",
+        "offset": 0,
+        "type": "address"
+      },
+      {
+        "label": "_pendingOwner",
+        "slot": "2",
+        "offset": 0,
+        "type": "address"
+      },
+      {
+        "label": "_paused",
+        "slot": "2",
+        "offset": 20,
+        "type": "bool"
+      },
+      {
+        "label": "nextJobId",
+        "slot": "3",
+        "offset": 0,
+        "type": "uint256"
+      },
+      {
+        "label": "treasury",
+        "slot": "4",
+        "offset": 0,
+        "type": "address"
+      },
+      {
+        "label": "auditPool",
+        "slot": "5",
+        "offset": 0,
+        "type": "address"
+      },
+      {
+        "label": "canaryOperator",
+        "slot": "6",
+        "offset": 0,
+        "type": "address"
+      },
+      {
+        "label": "jobCoordinator",
+        "slot": "7",
+        "offset": 0,
+        "type": "address"
+      },
+      {
+        "label": "pauser",
+        "slot": "8",
+        "offset": 0,
+        "type": "address"
+      },
+      {
+        "label": "_jobs",
+        "slot": "9",
+        "offset": 0,
+        "type": "mapping(uint256 => struct JobEscrow.Job)"
+      },
+      {
+        "label": "isMember",
+        "slot": "10",
+        "offset": 0,
+        "type": "mapping(uint256 => mapping(address => bool))"
+      },
+      {
+        "label": "commitOf",
+        "slot": "11",
+        "offset": 0,
+        "type": "mapping(uint256 => mapping(address => bytes32))"
+      },
+      {
+        "label": "resultOf",
+        "slot": "12",
+        "offset": 0,
+        "type": "mapping(uint256 => mapping(address => bytes32))"
+      },
+      {
+        "label": "hasRevealed",
+        "slot": "13",
+        "offset": 0,
+        "type": "mapping(uint256 => mapping(address => bool))"
+      },
+      {
+        "label": "claimable",
+        "slot": "14",
+        "offset": 0,
+        "type": "mapping(address => uint256)"
+      }
+    ]
+  }
+}

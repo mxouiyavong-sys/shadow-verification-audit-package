@@ -1,0 +1,12 @@
+Copyright (c) 2026 M.X. All rights reserved.
+
+The Solidity sources in contracts/ are marked SPDX-License-Identifier: UNLICENSED
+and are provided solely so independent security researchers can review the frozen
+Base Sepolia v2 deployment of VerifierBond, JobEscrow, and the accompanying
+deploy script. No license is granted to use, copy, modify, deploy, or distribute
+this code except as reasonably needed to perform that review.
+
+The documentation and reports in this repository are © 2026 M.X. and may be
+quoted with attribution for a security audit or public discussion of findings.
+
+Agent GhOsT77™ and Agent GhOsT77 Shadow Verification™ are trademarks of M.X.
